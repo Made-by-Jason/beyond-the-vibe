@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the "Vibe": A Business Owner's Guide to Web Development</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for gradient blobs and glass morphism */
+        body {
+            overflow: hidden; /* Hide overflow from blobs */
+            position: relative;
+        }
+
+        /* Glass Morphism Overlay */
+        .glass-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px) saturate(150%); /* The magic of glass morphism */
+            -webkit-backdrop-filter: blur(10px) saturate(150%); /* For Safari */
+            background-color: rgba(255, 255, 255, 0.1); /* Slightly transparent white */
+            z-index: 10; /* Above blobs, below content */
+        }
+
+        /* Container for blobs */
+        .blob-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1; /* Below the glass overlay */
+        }
+
+        /* Individual Blob Styles - REMOVED animation, top, left */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px); /* Make them soft and blurry */
+            opacity: 0.7; /* Semi-transparent */
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+        }
+
+        .blob:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        }
+
+        .blob:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(to right, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .blob:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(to top, #c471f5 0%, #fa71cd 100%);
+        }
+        
+        .blob:nth-child(4) {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(to right, #ffbe88 0%, #ff7c6e 100%);
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <div class="blob-container">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="glass-overlay"></div>
+
+    <div class="relative flex items-center justify-center min-h-screen z-20">
+        <button id="open-modal-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg text-xl transition duration-300">
+            Read the Full Report
+        </button>
+    </div>
+
+    <div id="report-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        
+        <div id="modal-panel" class="bg-white rounded-xl shadow-2xl max-w-md w-full mx-auto overflow-hidden relative transform transition-all ease-out duration-300 scale-95 opacity-0">
+
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors">
+                <span class="sr-only">Close</span>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="p-8">
+                <div class="text-center">
+                    <svg class="w-16 h-16 mx-auto text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    
+                    <h2 id="modal-title" class="text-2xl font-bold text-gray-900 mt-4 mb-2">
+                        Access the Full Report
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Get the 3,500+ word deep-dive on website TCO, security, and performance.
+                    </p>
+                </div>
+
+                <form id="modal-form" name="report-download" data-netlify="true" netlify-honeypot="bot-field" action="?submission=success">
+                    <p class="hidden">
+                        <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+                    </p>
+                    <input type="hidden" name="form-name" value="report-download" />
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="email" class="sr-only">Email address</label>
+                            <input type="email" name="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your best email" required>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                            Download Now
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <button id="skip-modal-btn" class="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                        No thanks, just take me to the report
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const openModalBtn = document.getElementById('open-modal-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const skipModalBtn = document.getElementById('skip-modal-btn');
+            const reportModal = document.getElementById('report-modal');
+            const modalPanel = document.getElementById('modal-panel');
+            const modalForm = document.getElementById('modal-form');
+            
+            const reportUrl = 'https://beyond-the-vibe.oneapp.dev/';
+            
+            const openModal = () => {
+                reportModal.classList.remove('hidden');
+                void modalPanel.offsetWidth; 
+                modalPanel.classList.remove('scale-95', 'opacity-0');
+                reportModal.classList.remove('opacity-0');
+            };
+
+            const closeModal = () => {
+                modalPanel.classList.add('scale-95', 'opacity-0');
+                reportModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    reportModal.classList.add('hidden');
+                }, 300); // Wait for animation to finish
+            };
+
+            // --- Event Listeners ---
+            if (openModalBtn) {
+                openModalBtn.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    openModal();
+                });
+            }
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeModal);
+            }
+            if (skipModalBtn) {
+                skipModalBtn.addEventListener('click', () => {
+                    window.location.href = reportUrl;
+                });
+            }
+            if (reportModal) {
+                reportModal.addEventListener('click', (e) => {
+                    if (e.target === reportModal) {
+                        closeModal();
+                    }
+                });
+            }
+            if (modalForm) {
+                modalForm.addEventListener('submit', (e) => {
+                    const isNetlify = modalForm.getAttribute('data-netlify') === 'true';
+                    if (isNetlify) {
+                        e.preventDefault(); 
+                        const submitButton = document.getElementById('submit-btn');
+                        submitButton.disabled = true;
+                        submitButton.textContent = 'Submitting...';
+                        const formData = new FormData(modalForm);
+                        fetch('/', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: new URLSearchParams(formData).toString()
+                        })
+                        .then(() => {
+                            window.location.href = reportUrl;
+                        })
+                        .catch((error) => {
+                            console.error('Form submission error:', error);
+                            alert('Submission failed, but here is the report.');
+                            window.location.href = reportUrl;
+                        });
+                    } else {
+                        e.preventDefault(); 
+                        console.log('Form submitted with email:', document.getElementById('email').value);
+                        window.location.href = reportUrl;
+                    }
+                });
+            }
+
+            // --- NEW: BLOB CURSOR FOLLOWER SCRIPT ---
+
+            const allBlobs = document.querySelectorAll('.blob');
+            const cursorTarget = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+            // Store data for each blob: element, current position, size, and speed
+            // This gives each blob a unique "weight" or "drag"
+            const blobData = [
+                { el: allBlobs[0], x: window.innerWidth / 2, y: window.innerHeight / 2, size: 300, speed: 0.08 },
+                { el: allBlobs[1], x: window.innerWidth / 2, y: window.innerHeight / 2, size: 400, speed: 0.05 },
+                { el: allBlobs[2], x: window.innerWidth / 2, y: window.innerHeight / 2, size: 250, speed: 0.07 },
+                { el: allBlobs[3], x: window.innerWidth / 2, y: window.innerHeight / 2, size: 350, speed: 0.04 }
+            ];
+
+            // Update the cursor target position on mouse move
+            window.addEventListener('mousemove', (e) => {
+                cursorTarget.x = e.clientX;
+                cursorTarget.y = e.clientY;
+            });
+
+            // Create the animation loop
+            function animateBlobs() {
+                blobData.forEach(blob => {
+                    // Use linear interpolation (lerp) for a smooth "chase" effect
+                    // new_pos = current_pos + (target_pos - current_pos) * speed
+                    let deltaX = cursorTarget.x - blob.x;
+                    let deltaY = cursorTarget.y - blob.y;
+
+                    blob.x += deltaX * blob.speed;
+                    blob.y += deltaY * blob.speed;
+
+                    // Apply the transform. We subtract half the size to center the blob on the cursor.
+                    // *** THIS IS THE FIX: Changed 'blob.s' to 'blob.size' ***
+                    blob.el.style.transform = `translate(${blob.x - blob.size / 2}px, ${blob.y - blob.size / 2}px)`;
+                });
+                
+                // Continue the loop
+                requestAnimationFrame(animateBlobs);
+            }
+
+            // Start the animation loop
+            animateBlobs();
+
+        });
+    </script>
+    
+</body>
+</html>
